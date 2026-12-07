@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f2a4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TCDD 722 Saha">
+<title>TCDD 722 Saha Portalı</title>
+<style>
+  * { box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: #eef1f5; color: #1b2430; }
+  header {
+    background: #0f2a4a;
+    color: #ffffff;
+    padding: 14px 16px;
+    border-bottom: 4px solid #c8102e;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  header h1 { margin: 0; font-size: 16px; letter-spacing: 0.2px; }
+  header p { margin: 3px 0 0; font-size: 11px; color: #dbe5f1; }
+  .banner-status {
+    background: #ffffff;
+    border-bottom: 1px solid #d5dde6;
+    padding: 8px 16px;
+    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .badge-ok { background: #e6f4ea; color: #137333; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
+  .badge-warn { background: #fef7e0; color: #b06000; padding: 3px 8px; border-radius: 4px; font-weight: bold; }
+  .container { max-width: 980px; margin: 12px auto; padding: 0 12px 90px; }
+  .card {
+    background: #ffffff;
+    border: 1px solid #d5dde6;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 1px 2px rgba(15,42,74,0.05);
+  }
+  .card h2 { margin: 0 0 10px; font-size: 15px; color: #0f2a4a; border-bottom: 1px solid #e5ebf1; padding-bottom: 7px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  label { display: block; font-size: 12px; font-weight: bold; margin-bottom: 4px; color: #2c3e50; }
+  input[type="text"], input[type="number"], input[type="date"], input[type="time"], select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #b8c4d0;
+    border-radius: 7px;
+    font-size: 14px;
+    background: #fff;
+  }
+  textarea { min-height: 76px; resize: vertical; }
+  .person-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin-top: 6px; }
+  .person-item {
+    border: 1px solid #dce3ec;
+    border-radius: 7px;
+    padding: 9px 10px;
+    background: #f9fbfd;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+  }
+  .person-item input[type="checkbox"] { width: 18px; height: 18px; flex-shrink: 0; }
+  .yakit-box {
+    background: #f4f7fa;
+    border: 1px solid #cfd9e3;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 12px;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    min-height: 42px;
+  }
+  .btn-primary { background: #c8102e; color: #fff; }
+  .btn-navy { background: #0f2a4a; color: #fff; }
+  .btn-green { background: #1e7e34; color: #fff; }
+  .btn-outline { background: #fff; color: #0f2a4a; border: 1px solid #0f2a4a; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+  th, td { border: 1px solid #d5dde6; padding: 8px; text-align: left; vertical-align: top; }
+  th { background: #0f2a4a; color: #fff; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .msg-box { margin-top: 10px; font-size: 12px; font-weight: bold; color: #0f2a4a; }
+  .hidden { display: none; }
+  .foto-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+  .foto-card { border: 1px solid #d5dde6; border-radius: 7px; padding: 8px; background: #fafbfd; font-size: 11px; }
+  .foto-card img { width: 100%; height: 110px; object-fit: cover; border-radius: 5px; margin-bottom: 6px; }
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-top: 1px solid #cfd8e3;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    z-index: 30;
+    box-shadow: 0 -2px 8px rgba(15,42,74,0.08);
+  }
+  .nav-btn {
+    background: none;
+    border: none;
+    padding: 9px 4px 11px;
+    font-size: 11px;
+    font-weight: bold;
+    color: #4a5b6d;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .nav-btn.active { color: #c8102e; background: #fdf4f6; border-top: 2px solid #c8102e; }
+  .step-box { background: #f8fafc; border-left: 4px solid #0f2a4a; padding: 10px 12px; border-radius: 6px; margin-bottom: 8px; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>TCDD 7. BÖLGE — 722 SİNYALİZASYON VE HABERLEŞME</h1>
+  <p>Sandıklı Saha Çalışma, Arşiv, Yakıt &amp; Önemli Olay Mobil Uygulaması</p>
+</header>
+
+<div class="banner-status">
+  <div id="weatherBox">Sandıklı Hava Durumu: Yükleniyor...</div>
+  <div>
+    <span id="cloudBadge" class="badge-warn">Bulut Senkron Bekleniyor</span>
+    <span id="toplamKayitBadge" class="badge-ok">0 Kayıt</span>
+  </div>
+</div>
+
+<div class="container">
+  <!-- SEKME 1: SAHA KAYIT -->
+  <div id="tabKayit" class="card">
+    <h2>Saha Çalışma Kaydı</h2>
+    <form id="sahaForm" onsubmit="kayitEkle(event)">
+      <div class="grid-3">
+        <div>
+          <label>Çalışma Tarihi</label>
+          <input type="date" id="tarih" required>
+        </div>
+        <div>
+          <label>Araç Gidiş KM</label>
+          <input type="number" step="0.1" id="gidisKm" oninput="hesaplaKm()" placeholder="Örn: 12450" required>
+        </div>
+        <div>
+          <label>Araç Geliş KM</label>
+          <input type="number" step="0.1" id="gelisKm" oninput="hesaplaKm()" placeholder="Örn: 12515" required>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:10px;">
+        <div>
+          <label>Yapılan Toplam Yol (KM)</label>
+          <input type="text" id="toplamKm" readonly value="0 km">
+        </div>
+        <div>
+          <label>Sahada Çalışılan Hat KM Aralığı</label>
+          <input type="text" id="hatKm" placeholder="Örn: Km 41+817 - 49+200" required>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label>Sahada Yapılan Çalışma</label>
+        <textarea id="yapilanIs" placeholder="Sinyalizasyon, haberleşme, hemzemin geçit veya kablo çalışmasını yazınız..." required></textarea>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label>Sahaya Çıkan Personeller</label>
+        <div class="person-list" id="personelSecimListesi"></div>
+      </div>
+
+      <div class="yakit-box">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin:0;">
+          <input type="checkbox" id="yakitAlindiChk" onchange="toggleYakit()" style="width:18px;height:18px;">
+          <span>Bu görevde araca yakıt alındı (Her gün alınmaz; alındığı gün işleyin)</span>
+        </label>
+        <div id="yakitAlanlari" class="grid-3 hidden" style="margin-top:10px;">
+          <div>
+            <label>Alınan Yakıt (Litre)</label>
+            <input type="number" step="0.01" id="yakitLitre" placeholder="Örn: 45.5">
+          </div>
+          <div>
+            <label>Yakıt Alınan İstasyon / Yer</label>
+            <input type="text" id="yakitIstasyon" placeholder="Örn: Sandıklı İstasyonu">
+          </div>
+          <div>
+            <label>Yakıt Tutarı (TL)</label>
+            <input type="number" step="0.01" id="yakitTutar" placeholder="Örn: 1950.00">
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="submit" class="btn btn-primary" style="flex:1;min-width:180px;">Kaydet ve Arşive Aktar</button>
+        <button type="button" class="btn btn-outline" onclick="tabloyuYenile()">Yenile</button>
+      </div>
+      <div id="kayitMesaj" class="msg-box"></div>
+    </form>
+  </div>
+
+  <!-- SEKME 2: ARŞİV & WORD -->
+  <div id="tabArsiv" class="card hidden">
+    <h2>Arşiv &amp; Arial Word (.doc)</h2>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+      <button class="btn btn-navy" onclick="wordIndir()">Tüm Arşivi Word (.doc - Arial) İndir</button>
+      <button class="btn btn-outline" onclick="jsonYedekIndir()">JSON Yedek Al</button>
+      <label class="btn btn-outline" style="margin:0;display:inline-flex;align-items:center;cursor:pointer;">
+        JSON Yükle <input type="file" accept=".json,application/json" onchange="jsonYedekYukle(event)" style="display:none;">
+      </label>
+    </div>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead>
+          <tr>
+            <th>Tarih</th>
+            <th>KM</th>
+            <th>Hat KM</th>
+            <th>Yapılan İş</th>
+            <th>Personeller</th>
+            <th>Yakıt</th>
+            <th>Word</th>
+          </tr>
+        </thead>
+        <tbody id="arsivTabloBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SEKME 3: ÖNEMLİ OLAY, FOTOĞRAF & WHATSAPP/SMS -->
+  <div id="tabOlay" class="card hidden">
+    <h2>Önemli Olay, Fotoğraf &amp; Bildirim</h2>
+    <form id="olayForm" onsubmit="olayKaydet(event)">
+      <div class="grid-3">
+        <div>
+          <label>Olay Tarihi</label>
+          <input type="date" id="olayTarih" required>
+        </div>
+        <div>
+          <label>Olay Saati</label>
+          <input type="time" id="olaySaat" required>
+        </div>
+        <div>
+          <label>Konum / KM</label>
+          <input type="text" id="olayKm" placeholder="Örn: Km 41+817 Akharım" required>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label>Önemli Olay Detayı</label>
+        <textarea id="olayAciklama" placeholder="Kablo kesilmesi, arıza veya kritik durumu yazınız..." required></textarea>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label>Olay Fotoğrafları (Kamera / Galeri)</label>
+        <input type="file" id="olayFotoInput" accept="image/*" capture="environment" multiple onchange="fotograflariHazirla()">
+        <div id="fotoOnizleme" class="foto-grid"></div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <label>Bildirim Gönderilecek Personeller</label>
+        <div id="bildirimKadroListesi" class="person-list"></div>
+      </div>
+
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="submit" class="btn btn-primary">Olayı Kaydet</button>
+        <button type="button" class="btn btn-green" onclick="whatsappGonder()">WhatsApp</button>
+        <button type="button" class="btn btn-navy" onclick="smsGonder()">SMS</button>
+      </div>
+      <div id="olayMesaj" class="msg-box"></div>
+    </form>
+
+    <h3 style="margin-top:18px;font-size:14px;color:#0f2a4a;">Kayıtlı Önemli Olaylar</h3>
+    <div id="olaylarListesi"></div>
+  </div>
+
+  <!-- SEKME 4: MOBİL KURULUM, BAĞLANTI & KADRO -->
+  <div id="tabAyar" class="card hidden">
+    <h2>Telefon Ana Ekranına Uygulama Gibi Kurma</h2>
+    <div class="step-box"><b>Android (Chrome):</b> Sayfayı açın, sağ üstteki <b>⋮ (üç nokta)</b> menüsünden <b>"Ana ekrana ekle"</b> veya <b>"Uygulamayı yükle"</b> seçeneğine dokunun.</div>
+    <div class="step-box"><b>iPhone (Safari):</b> Sayfayı açın, alt ortadaki <b>Paylaş</b> simgesine dokunun ve <b>"Ana Ekrana Ekle"</b> deyin.</div>
+
+    <h2 style="margin-top:16px;">Ortak Bulut Bağlantısı (Verilerin Silinmemesi İçin)</h2>
+    <p style="font-size:12px;color:#445566;margin-top:0;">
+      Tüm personelin telefonundan girilen kayıtların tek yerde birleşmesi ve tarayıcı yenilense dahi silinmemesi için Google Apps Script Web Uygulaması URL'sini girin.
+    </p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <input type="text" id="scriptUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;min-width:240px;">
+      <button class="btn btn-navy" onclick="scriptUrlKaydet()">URL'yi Kaydet</button>
+    </div>
+    <div id="ayarMesaj" class="msg-box"></div>
+
+    <h2 style="margin-top:18px;">722 Şefliği Kadrosu</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Ad Soyad</th>
+          <th>Görev</th>
+          <th>Telefon</th>
+        </tr>
+      </thead>
+      <tbody id="kadroTabloBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" id="nav-tabKayit" onclick="openTab('tabKayit', this)">
+    <span>📝</span><span>Saha Kayıt</span>
+  </button>
+  <button class="nav-btn" id="nav-tabArsiv" onclick="openTab('tabArsiv', this)">
+    <span>📁</span><span>Arşiv / Word</span>
+  </button>
+  <button class="nav-btn" id="nav-tabOlay" onclick="openTab('tabOlay', this)">
+    <span>🚨</span><span>Olay / Foto</span>
+  </button>
+  <button class="nav-btn" id="nav-tabAyar" onclick="openTab('tabAyar', this)">
+    <span>📱</span><span>Kurulum / Ayar</span>
+  </button>
+</nav>
+
+<script>
+const KADRO = [
+  { ad: "Hızır Yıldırım Gürhan", unvan: "722 Sinyalizasyon ve Haberleşme Şefi", tel: "0539 797 14 83" },
+  { ad: "Tamer Bilen", unvan: "Sürveyan", tel: "0553 796 14 53" },
+  { ad: "Uğur Bozkurt", unvan: "Hat Bakım Onarım Memuru", tel: "0501 360 47 64" },
+  { ad: "Hüseyin Açıkgöz", unvan: "Hat Bakım Onarım Memuru", tel: "0554 929 35 61" },
+  { ad: "Sinan Urluk", unvan: "Hat Bakım Onarım Memuru", tel: "0553 396 06 99" },
+  { ad: "Muhterem Kaya", unvan: "Sanatkar İşçi", tel: "0501 360 47 64" }
+];
+
+const URL_KEY = "tcdd_722_apps_script_url_v1";
+const KAYIT_CACHE_KEY = "tcdd_722_kayit_cache_v1";
+const OLAY_CACHE_KEY = "tcdd_722_olay_cache_v1";
+const DB_NAME = "tcdd722_mobil_db";
+const STORE_NAME = "yedek_store";
+
+let kayitlar = [];
+let olaylar = [];
+let seciliFotolar = [];
+
+function openIdb() {
+  return new Promise((resolve) => {
+    if (!("indexedDB" in window)) return resolve(null);
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE_NAME)) {
+        db.createObjectStore(STORE_NAME);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => resolve(null);
+  });
+}
+
+async function idbYaz(key, val) {
+  const db = await openIdb();
+  if (!db) return;
+  const tx = db.transaction(STORE_NAME, "readwrite");
+  tx.objectStore(STORE_NAME).put(val, key);
+}
+
+async function idbOku(key) {
+  const db = await openIdb();
+  if (!db) return null;
+  return new Promise((resolve) => {
+    const tx = db.transaction(STORE_NAME, "readonly");
+    const req = tx.objectStore(STORE_NAME).get(key);
+    req.onsuccess = () => resolve(req.result ?? null);
+    req.onerror = () => resolve(null);
+  });
+}
+
+function getScriptUrl() {
+  return (localStorage.getItem(URL_KEY) || "").trim();
+}
+
+function scriptUrlKaydet() {
+  const val = document.getElementById("scriptUrlInput").value.trim();
+  localStorage.setItem(URL_KEY, val);
+  idbYaz(URL_KEY, val);
+  durumGuncelle();
+  document.getElementById("ayarMesaj").textContent = val
+    ? "Bulut bağlantısı kaydedildi."
+    : "Bulut bağlantısı temizlendi; cihaz önbelleği ve JSON yedek aktif.";
+}
+
+function durumGuncelle() {
+  const url = getScriptUrl();
+  const badge = document.getElementById("cloudBadge");
+  if (url) {
+    badge.className = "badge-ok";
+    badge.textContent = "Bulut Senkron Aktif";
+  } else {
+    badge.className = "badge-warn";
+    badge.textContent = "Cihaz + JSON Yedek Aktif";
+  }
+  document.getElementById("toplamKayitBadge").textContent = `${kayitlar.length} Kayıt`;
+}
+
+function openTab(tabId, btn) {
+  ["tabKayit", "tabArsiv", "tabOlay", "tabAyar"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+  document.getElementById(tabId).classList.remove("hidden");
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  if (tabId === "tabArsiv") arsivRender();
+  if (tabId === "tabOlay") olaylarRender();
+}
+
+function hesaplaKm() {
+  const gidis = parseFloat(document.getElementById("gidisKm").value);
+  const gelis = parseFloat(document.getElementById("gelisKm").value);
+  if (!isNaN(gidis) && !isNaN(gelis)) {
+    const fark = Math.max(0, +(gelis - gidis).toFixed(1));
+    document.getElementById("toplamKm").value = fark + " km";
+  } else {
+    document.getElementById("toplamKm").value = "0 km";
+  }
+}
+
+function toggleYakit() {
+  const checked = document.getElementById("yakitAlindiChk").checked;
+  document.getElementById("yakitAlanlari").classList.toggle("hidden", !checked);
+}
+
+function kadroYukle() {
+  const sahaDiv = document.getElementById("personelSecimListesi");
+  const bildDiv = document.getElementById("bildirimKadroListesi");
+  const tabloBody = document.getElementById("kadroTabloBody");
+  sahaDiv.innerHTML = "";
+  bildDiv.innerHTML = "";
+  tabloBody.innerHTML = "";
+
+  KADRO.forEach((p) => {
+    sahaDiv.innerHTML += `
+      <label class="person-item">
+        <input type="checkbox" class="saha-pers-chk" value="${p.ad} (${p.unvan})">
+        <span><b>${p.ad}</b> — ${p.unvan}</span>
+      </label>`;
+
+    bildDiv.innerHTML += `
+      <label class="person-item">
+        <input type="checkbox" class="bild-pers-chk" value="${p.tel}" data-ad="${p.ad}" checked>
+        <span><b>${p.ad}</b> (${p.tel})</span>
+      </label>`;
+
+    tabloBody.innerHTML += `
+      <tr>
+        <td><b>${p.ad}</b></td>
+        <td>${p.unvan}</td>
+        <td>${p.tel}</td>
+      </tr>`;
+  });
+}
+
+async function apiGonder(payload) {
+  const url = getScriptUrl();
+  if (!url) return false;
+  await fetch(url, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  return true;
+}
+
+async function apiGetir(type) {
+  const url = getScriptUrl();
+  if (!url) return null;
+  const resp = await fetch(`${url}?type=${encodeURIComponent(type)}`);
+  if (!resp.ok) throw new Error("Ağ hatası");
+  return await resp.json();
+}
+
+async function yerelVerileriYukle() {
+  let k = JSON.parse(localStorage.getItem(KAYIT_CACHE_KEY) || "[]");
+  let o = JSON.parse(localStorage.getItem(OLAY_CACHE_KEY) || "[]");
+  if (!k.length) {
+    const idbK = await idbOku(KAYIT_CACHE_KEY);
+    if (Array.isArray(idbK) && idbK.length) {
+      k = idbK;
+      localStorage.setItem(KAYIT_CACHE_KEY, JSON.stringify(k));
+    }
+  }
+  if (!o.length) {
+    const idbO = await idbOku(OLAY_CACHE_KEY);
+    if (Array.isArray(idbO) && idbO.length) {
+      o = idbO;
+      localStorage.setItem(OLAY_CACHE_KEY, JSON.stringify(o));
+    }
+  }
+  if (!getScriptUrl()) {
+    const idbUrl = await idbOku(URL_KEY);
+    if (idbUrl) {
+      localStorage.setItem(URL_KEY, idbUrl);
+      document.getElementById("scriptUrlInput").value = idbUrl;
+    }
+  }
+  kayitlar = k;
+  olaylar = o;
+}
+
+async function tabloyuYenile() {
+  await yerelVerileriYukle();
+  const url = getScriptUrl();
+  if (url) {
+    try {
+      const sheetKayit = await apiGetir("kayit");
+      if (Array.isArray(sheetKayit) && sheetKayit.length > 0) {
+        kayitlar = sheetKayit.map(r => ({
+          tarih: r.Tarih || "",
+          gidisKm: r.Gidis_KM || "",
+          gelisKm: r.Gelism_KM || "",
+          toplamKm: r.Toplam_KM || "",
+          hatKm: r.Hat_KM_Araligi || "",
+          yapilanIs: r.Yapilan_Is || "",
+          personeller: r.Personeller || "",
+          yakitAlindi: r.Yakit_Alindi || "Hayır",
+          yakitLitre: r.Yakit_Litre || "",
+          yakitIstasyon: r.Yakit_Istasyon || "",
+          yakitTutar: r.Yakit_Tutar_TL || "",
+          duzenleyen: r.Duzenleyen || "Tamer Bilen",
+          onaylayan: r.Onaylayan || "Hızır Yıldırım Gürhan"
+        }));
+        localStorage.setItem(KAYIT_CACHE_KEY, JSON.stringify(kayitlar));
+        idbYaz(KAYIT_CACHE_KEY, kayitlar);
+      }
+      const sheetOlay = await apiGetir("olay");
+      if (Array.isArray(sheetOlay) && sheetOlay.length > 0) {
+        const mevcutFotoMap = new Map(olaylar.filter(x => x.fotoDataUrl).map(x => [x.tarih + x.saat + x.aciklama, x.fotoDataUrl]));
+        olaylar = sheetOlay.map(o => ({
+          tarih: o.Tarih || "",
+          saat: o.Saat || "",
+          konumKm: o.Konum_KM || "",
+          aciklama: o.Aciklama || "",
+          bildirilen: o.Bildirilen_Personeller || "",
+          fotoAdi: o.Fotograf_Adi || "",
+          fotoDataUrl: mevcutFotoMap.get((o.Tarih || "") + (o.Saat || "") + (o.Aciklama || "")) || ""
+        }));
+        localStorage.setItem(OLAY_CACHE_KEY, JSON.stringify(olaylar));
+        idbYaz(OLAY_CACHE_KEY, olaylar);
+      }
+    } catch (e) {
+      // Çevrimdışı durumda yerel + IndexedDB veriler korunur
+    }
+  }
+  durumGuncelle();
+  arsivRender();
+  olaylarRender();
+}
+
+async function kayitEkle(e) {
+  e.preventDefault();
+  const secilenPersonel = Array.from(document.querySelectorAll(".saha-pers-chk:checked")).map(x => x.value).join(", ");
+  const yakitVar = document.getElementById("yakitAlindiChk").checked;
+
+  const yeniKayit = {
+    tarih: document.getElementById("tarih").value,
+    gidisKm: document.getElementById("gidisKm").value,
+    gelisKm: document.getElementById("gelisKm").value,
+    toplamKm: document.getElementById("toplamKm").value,
+    hatKm: document.getElementById("hatKm").value.trim(),
+    yapilanIs: document.getElementById("yapilanIs").value.trim(),
+    personeller: secilenPersonel || "Belirtilmedi",
+    yakitAlindi: yakitVar ? "Evet" : "Hayır",
+    yakitLitre: yakitVar ? document.getElementById("yakitLitre").value : "",
+    yakitIstasyon: yakitVar ? document.getElementById("yakitIstasyon").value.trim() : "",
+    yakitTutar: yakitVar ? document.getElementById("yakitTutar").value : "",
+    duzenleyen: "Tamer Bilen",
+    onaylayan: "Hızır Yıldırım Gürhan"
+  };
+
+  kayitlar.unshift(yeniKayit);
+  localStorage.setItem(KAYIT_CACHE_KEY, JSON.stringify(kayitlar));
+  await idbYaz(KAYIT_CACHE_KEY, kayitlar);
+  durumGuncelle();
+
+  const gonderildi = await apiGonder({ type: "kayit", ...yeniKayit });
+  document.getElementById("kayitMesaj").textContent = gonderildi
+    ? "Kaydedildi ve ortak buluta gönderildi."
+    : "Kaydedildi (Cihaz belleği ve IndexedDB'de korundu).";
+
+  document.getElementById("sahaForm").reset();
+  document.getElementById("toplamKm").value = "0 km";
+  document.getElementById("yakitAlanlari").classList.add("hidden");
+  bugunTarihAta();
+}
+
+function arsivRender() {
+  const body = document.getElementById("arsivTabloBody");
+  if (!kayitlar.length) {
+    body.innerHTML = '<tr><td colspan="7">Henüz saha çalışma kaydı bulunmuyor.</td></tr>';
+    return;
+  }
+  body.innerHTML = kayitlar.map((k, i) => {
+    const yakitMetin = k.yakitAlindi === "Evet"
+      ? `<b>Alındı:</b> ${k.yakitLitre || "-"} Lt | ${k.yakitIstasyon || "-"} | ${k.yakitTutar || "-"} TL`
+      : "Yakıt Alınmadı";
+    return `
+      <tr>
+        <td>${k.tarih}</td>
+        <td>Gidiş: ${k.gidisKm}<br>Geliş: ${k.gelisKm}<br><b>${k.toplamKm}</b></td>
+        <td>${k.hatKm}</td>
+        <td>${k.yapilanIs}</td>
+        <td>${k.personeller}</td>
+        <td>${yakitMetin}</td>
+        <td><button class="btn btn-outline" style="padding:5px 8px;font-size:11px;min-height:32px;" onclick="wordIndir(${i})">Word</button></td>
+      </tr>`;
+  }).join("");
+}
+
+function wordIndir(tekIndex = null) {
+  const liste = tekIndex !== null ? [kayitlar[tekIndex]] : kayitlar;
+  if (!liste.length) {
+    alert("Word çıktısı almak için önce kayıt ekleyin.");
+    return;
+  }
+  const satirlarHtml = liste.map(k => {
+    const yakitStr = k.yakitAlindi === "Evet"
+      ? `${k.yakitLitre || "-"} Lt / ${k.yakitIstasyon || "-"} / ${k.yakitTutar || "-"} TL`
+      : "Yakıt Alınmadı";
+    return `
+      <tr>
+        <td style="font-family:Arial,sans-serif;font-size:10pt;border:1px solid #333;padding:6px;">${k.tarih}</td>
+        <td style="font-family:Arial,sans-serif;font-size:10pt;border:1px solid #333;padding:6px;">Gidiş: ${k.gidisKm}<br>Geliş: ${k.gelisKm}<br><b>${k.toplamKm}</b></td>
+        <td style="font-family:Arial,sans-serif;font-size:10pt;border:1px solid #333;padding:6px;">${k.hatKm}</td>
+        <td style="font-family:Arial,sans-serif;font-size:10pt;border:1px solid #333;padding:6px;">${k.yapilanIs}</td>
+        <td style="font-family:Arial,sans-serif;font-size:10pt;border:1px solid #333;padding:6px;">${k.personeller}</td>
+        <td style="font-family:Arial,sans-serif;font-size:10pt;border:1px solid #333;padding:6px;">${yakitStr}</td>
+      </tr>`;
+  }).join("");
+
+  const htmlDoc = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset='utf-8'><title>TCDD 722 Saha Çalışma Raporu</title></head>
+  <body style="font-family:Arial,sans-serif;color:#000;">
+    <h2 style="font-family:Arial,sans-serif;text-align:center;margin-bottom:4px;">TCDD 7. BÖLGE MÜDÜRLÜĞÜ</h2>
+    <h3 style="font-family:Arial,sans-serif;text-align:center;margin-top:0;">722 SİNYALİZASYON VE HABERLEŞME ŞEFLİĞİ — SAHA ÇALIŞMA RAPORU</h3>
+    <table style="width:100%;border-collapse:collapse;font-family:Arial,sans-serif;font-size:10pt;">
+      <thead>
+        <tr style="background:#e8eef5;">
+          <th style="font-family:Arial,sans-serif;border:1px solid #333;padding:6px;">Tarih</th>
+          <th style="font-family:Arial,sans-serif;border:1px solid #333;padding:6px;">Araç KM</th>
+          <th style="font-family:Arial,sans-serif;border:1px solid #333;padding:6px;">Hat KM Aralığı</th>
+          <th style="font-family:Arial,sans-serif;border:1px solid #333;padding:6px;">Yapılan Çalışma</th>
+          <th style="font-family:Arial,sans-serif;border:1px solid #333;padding:6px;">Personeller</th>
+          <th style="font-family:Arial,sans-serif;border:1px solid #333;padding:6px;">Yakıt Durumu</th>
+        </tr>
+      </thead>
+      <tbody>${satirlarHtml}</tbody>
+    </table>
+    <table style="width:100%;margin-top:36px;font-family:Arial,sans-serif;font-size:10pt;">
+      <tr>
+        <td style="width:50%;text-align:center;"><b>Düzenleyen</b><br>Sürveyan<br><br>Tamer Bilen</td>
+        <td style="width:50%;text-align:center;"><b>Onaylayan</b><br>722 Sinyalizasyon ve Haberleşme Şefi<br><br>Hızır Yıldırım Gürhan</td>
+      </tr>
+    </table>
+  </body></html>`;
+
+  const blob = new Blob(['﻿', htmlDoc], { type: 'application/msword' });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = tekIndex !== null ? `TCDD_722_Kayit_${liste[0].tarih}.doc` : "TCDD_722_Saha_Arsivi.doc";
+  a.click();
+}
+
+function jsonYedekIndir() {
+  const paket = { kayitlar, olaylar, tarih: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(paket, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `TCDD_722_Yedek_${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+
+function jsonYedekYukle(e) {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = async () => {
+    try {
+      const veri = JSON.parse(reader.result);
+      if (Array.isArray(veri.kayitlar)) {
+        kayitlar = veri.kayitlar;
+        localStorage.setItem(KAYIT_CACHE_KEY, JSON.stringify(kayitlar));
+        await idbYaz(KAYIT_CACHE_KEY, kayitlar);
+      }
+      if (Array.isArray(veri.olaylar)) {
+        olaylar = veri.olaylar;
+        localStorage.setItem(OLAY_CACHE_KEY, JSON.stringify(olaylar));
+        await idbYaz(OLAY_CACHE_KEY, olaylar);
+      }
+      durumGuncelle();
+      arsivRender();
+      olaylarRender();
+      alert("JSON yedeği başarıyla geri yüklendi.");
+    } catch (err) {
+      alert("Geçersiz JSON dosyası.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function fotograflariHazirla() {
+  const input = document.getElementById("olayFotoInput");
+  const onizleme = document.getElementById("fotoOnizleme");
+  onizleme.innerHTML = "";
+  seciliFotolar = [];
+
+  Array.from(input.files || []).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      seciliFotolar.push({ ad: file.name, dataUrl: reader.result });
+      onizleme.innerHTML += `
+        <div class="foto-card">
+          <img src="${reader.result}" alt="${file.name}">
+          <div>${file.name}</div>
+        </div>`;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function olayMesajMetniOlustur() {
+  const t = document.getElementById("olayTarih").value;
+  const s = document.getElementById("olaySaat").value;
+  const km = document.getElementById("olayKm").value.trim();
+  const aciklama = document.getElementById("olayAciklama").value.trim();
+  return `[TCDD 722 ÖNEMLİ OLAY]
+Tarih/Saat: ${t} ${s}
+Konum/KM: ${km}
+Detay: ${aciklama}`;
+}
+
+function seciliTelefonlariAl() {
+  return Array.from(document.querySelectorAll(".bild-pers-chk:checked")).map(cb => {
+    return cb.value.replace(/\D/g, "").replace(/^0/, "90");
+  });
+}
+
+function whatsappGonder() {
+  const metin = olayMesajMetniOlustur();
+  const tels = seciliTelefonlariAl();
+  if (!tels.length) {
+    alert("Lütfen en az bir personel seçin.");
+    return;
+  }
+  window.open(`https://wa.me/${tels[0]}?text=${encodeURIComponent(metin)}`, "_blank");
+  document.getElementById("olayMesaj").textContent =
+    "Seçilen numaralar: " + tels.join(", ") + " | WhatsApp açıldı.";
+}
+
+function smsGonder() {
+  const metin = olayMesajMetniOlustur();
+  const tels = seciliTelefonlariAl();
+  if (!tels.length) {
+    alert("Lütfen en az bir personel seçin.");
+    return;
+  }
+  window.location.href = `sms:${tels.join(",")}?body=${encodeURIComponent(metin)}`;
+}
+
+async function olayKaydet(e) {
+  e.preventDefault();
+  const secilenler = Array.from(document.querySelectorAll(".bild-pers-chk:checked"))
+    .map(cb => `${cb.dataset.ad} (${cb.value})`).join(", ");
+  const ilkFoto = seciliFotolar[0] || { ad: "", dataUrl: "" };
+
+  const yeniOlay = {
+    tarih: document.getElementById("olayTarih").value,
+    saat: document.getElementById("olaySaat").value,
+    konumKm: document.getElementById("olayKm").value.trim(),
+    aciklama: document.getElementById("olayAciklama").value.trim(),
+    bildirilen: secilenler,
+    fotoAdi: ilkFoto.ad,
+    fotoDataUrl: ilkFoto.dataUrl
+  };
+
+  olaylar.unshift(yeniOlay);
+  localStorage.setItem(OLAY_CACHE_KEY, JSON.stringify(olaylar));
+  await idbYaz(OLAY_CACHE_KEY, olaylar);
+  await apiGonder({ type: "olay", ...yeniOlay });
+
+  document.getElementById("olayMesaj").textContent = "Önemli olay kaydedildi.";
+  document.getElementById("olayForm").reset();
+  document.getElementById("fotoOnizleme").innerHTML = "";
+  seciliFotolar = [];
+  olaylarRender();
+}
+
+function fotoIndir(index) {
+  const item = olaylar[index];
+  if (!item || !item.fotoDataUrl) return;
+  const a = document.createElement("a");
+  a.href = item.fotoDataUrl;
+  a.download = item.fotoAdi || `olay_foto_${index + 1}.jpg`;
+  a.click();
+}
+
+function olaylarRender() {
+  const div = document.getElementById("olaylarListesi");
+  if (!olaylar.length) {
+    div.innerHTML = "<p style='font-size:12px;color:#555;'>Henüz kayıtlı önemli olay yok.</p>";
+    return;
+  }
+  div.innerHTML = olaylar.map((o, idx) => `
+    <div class="card" style="margin-top:10px;padding:12px;">
+      <div style="font-size:12px;"><b>${o.tarih} ${o.saat}</b> — <b>${o.konumKm}</b></div>
+      <p style="margin:6px 0;font-size:13px;">${o.aciklama}</p>
+      <div style="font-size:11px;color:#445566;">Bildirilen: ${o.bildirilen || "-"}</div>
+      ${o.fotoDataUrl ? `
+        <div style="margin-top:8px;">
+          <img src="${o.fotoDataUrl}" style="max-width:220px;border-radius:5px;border:1px solid #ccc;display:block;margin-bottom:6px;">
+          <button class="btn btn-outline" style="padding:5px 10px;font-size:11px;min-height:32px;" onclick="fotoIndir(${idx})">Fotoğrafı İndir</button>
+        </div>` : ""}
+    </div>`).join("");
+}
+
+async function sandikliHavaDurumu() {
+  try {
+    const r = await fetch("https://api.open-meteo.com/v1/forecast?latitude=38.4667&longitude=30.5167&current=temperature_2m,wind_speed_10m");
+    const j = await r.json();
+    const sicaklik = j.current?.temperature_2m;
+    const ruzgar = j.current?.wind_speed_10m;
+    document.getElementById("weatherBox").textContent =
+      `Sandıklı Hava Durumu: ${sicaklik}°C | Rüzgar: ${ruzgar} km/sa`;
+  } catch (e) {
+    document.getElementById("weatherBox").textContent = "Sandıklı Hava Durumu: Bağlantı bekleniyor";
+  }
+}
+
+function bugunTarihAta() {
+  const now = new Date();
+  const yyyy = now.getFullYear();
+  const mm = String(now.getMonth() + 1).padStart(2, "0");
+  const dd = String(now.getDate()).padStart(2, "0");
+  const hh = String(now.getHours()).padStart(2, "0");
+  const min = String(now.getMinutes()).padStart(2, "0");
+  document.getElementById("tarih").value = `${yyyy}-${mm}-${dd}`;
+  document.getElementById("olayTarih").value = `${yyyy}-${mm}-${dd}`;
+  document.getElementById("olaySaat").value = `${hh}:${min}`;
+}
+
+window.addEventListener("DOMContentLoaded", async () => {
+  kadroYukle();
+  bugunTarihAta();
+  document.getElementById("scriptUrlInput").value = getScriptUrl();
+  sandikliHavaDurumu();
+  await tabloyuYenile();
+});
+</script>
+</body>
+</html>
