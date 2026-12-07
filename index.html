@@ -344,6 +344,7 @@ const KADRO = [
 ];
 
 const URL_KEY = "tcdd_722_apps_script_url_v1";
+const DEFAULT_SCRIPT_URL = "[https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnQooNFQLZYKZByJPRc9hTlKWEt-jzg8MNY_VE-Pt7A8HLJLvsQ-oN3CRid4zTBH5jqnQ2dfq756-rJSlYI-KQ4gZjAvCHs-KM9pMSLth_YElkG-YG3FfcWRVz4vI-tQm-nDWKbfAC6AlWof9aY-P31YNaTaVd1y3Xbl3j-__pSgCo5HdhHEcFwa39Ya2nFmFzF-lIyBb695sGIZZbXPWmUkoqPe26EBkAIQR-LgGXv5R1Pde-C5KHR0lV21ZGO4jC2ZLOa8k-9xRVK76l3Os9xTSrnBrA&lib=MpmoSre4YOYOduhhl93Mw3dnk8AblRAkz)";
 const KAYIT_CACHE_KEY = "tcdd_722_kayit_cache_v1";
 const OLAY_CACHE_KEY = "tcdd_722_olay_cache_v1";
 const DB_NAME = "tcdd722_mobil_db";
@@ -387,7 +388,7 @@ async function idbOku(key) {
 }
 
 function getScriptUrl() {
-  return (localStorage.getItem(URL_KEY) || "").trim();
+  return (localStorage.getItem(URL_KEY) || "").trim() || DEFAULT_SCRIPT_URL.trim();
 }
 
 function scriptUrlKaydet() {
